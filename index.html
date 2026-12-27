@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSSystem — Razvoj softvera, aplikacija, web rešenja i IT podrška</title>
+  <meta name="description" content="OSSystem je IT kompanija iz Beograda za razvoj poslovnih softvera po meri, aplikacija, modernih web sajtova i pouzdanu IT podršku za firme.">
+  <meta name="theme-color" content="#090d12">
+  <link rel="icon" type="image/png" href="assets/ossystem-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="page-company">
+  <a class="skip-link" href="#glavni-sadrzaj">Preskoči na glavni sadržaj</a>
+
+  <!-- 1. Header / Navigacija -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#vrh" aria-label="OSSystem — početna">
+        <img class="brand-logo-img" src="assets/ossystem-logo.png" alt="" width="34" height="34" aria-hidden="true">
+        <span class="brand-name">OS<span>System</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Glavna navigacija">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#usluge">Usluge</a></li>
+          <li><a class="nav-link" href="projekti.html" target="_blank" rel="noopener noreferrer">Projekti</a></li>
+          <li><a class="nav-link" href="#proces">Kako radimo</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Otvori meni"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="build-progress-rail" aria-hidden="true">
+      <div class="build-progress-bar" id="build-progress-bar"></div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobilna navigacija" hidden>
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="#usluge">Usluge</a></li>
+      <li><a class="mobile-nav-link" href="projekti.html" target="_blank" rel="noopener noreferrer">Projekti</a></li>
+      <li><a class="mobile-nav-link" href="#proces">Kako radimo</a></li>
+    </ul>
+    <a class="btn btn--primary btn--full" href="#kontakt">Kontaktiraj nas</a>
+  </nav>
+
+  <main id="glavni-sadrzaj">
+    <!-- 2. Hero sekcija (IT Kompanija OSSystem) -->
+    <section class="hero hero--interactive" id="vrh">
+      <canvas class="hero-circuit-canvas" id="hero-circuit-canvas" aria-hidden="true"></canvas>
+      <div class="hero-circuit-vignette" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <div class="hero-content">
+            <div class="hero-badge hero-badge--shimmer">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>IT kompanija · Softveri, aplikacije, web razvoj i IT podrška</span>
+            </div>
+
+            <h1 class="hero-title">
+              Razvijamo softvere, aplikacije i web rešenja — <span class="text-accent" id="hero-decode-text" data-decode="po meri vašeg posla.">po meri vašeg posla.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              OSSystem je IT kompanija iz Beograda posvećena izradi pouzdanih poslovnih softvera, modernih web sajtova, desktop i web aplikacija i tehničkoj IT podršci za firme. Gradimo sisteme koji uklanjaju ručni rad i ubrzavaju poslovanje.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn--primary btn--lg btn--glow" href="#kontakt">
+                <span>Zatraži besplatne konsultacije</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a class="btn btn--secondary btn--lg" href="projekti.html" target="_blank" rel="noopener noreferrer">Pogledaj projekte</a>
+            </div>
+          </div>
+
+          <dl class="hero-metrics hero-metrics--live" id="hero-metrics-live">
+            <div class="hero-metric-card is-pulse-active" data-metric-idx="0">
+              <dt class="sr-only">Razvoj po meri</dt>
+              <dd class="hero-metric-head">
+                <span class="hero-metric-value">100% po meri</span>
+                <span class="hero-metric-tag tabular-nums">01</span>
+              </dd>
+              <dd class="hero-metric-label">softveri, aplikacije i web sistemi prilagođeni realnom toku rada</dd>
+            </div>
+            <div class="hero-metric-card" data-metric-idx="1">
+              <dt class="sr-only">IT podrška</dt>
+              <dd class="hero-metric-head">
+                <span class="hero-metric-value">IT podrška</span>
+                <span class="hero-metric-tag tabular-nums">02</span>
+              </dd>
+              <dd class="hero-metric-label">direktna tehnička pomoć, održavanje i savetovanje za firme</dd>
+            </div>
+            <div class="hero-metric-card" data-metric-idx="2">
+              <dt class="sr-only">Kompletan ciklus</dt>
+              <dd class="hero-metric-head">
+                <span class="hero-metric-value">Od koda do rada</span>
+                <span class="hero-metric-tag tabular-nums">03</span>
+              </dd>
+              <dd class="hero-metric-label">analiza, dizajn, programiranje, testiranje i dugoročna podrška</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interaktivni B2B panel za klijente: Brzi izbor rešenja (bez lažnog koda) -->
+        <div class="solutions-switcher" id="solutions-switcher" aria-label="Brzi izbor IT rešenja za vašu firmu">
+          <div class="solutions-switcher-top">
+            <div class="solutions-switcher-heading">
+              <span class="solutions-kicker">ŠTA VAM JE POTREBNO?</span>
+              <span class="solutions-hint">Izaberite oblast i pogledajte kako možemo pomoći vašoj firmi</span>
+            </div>
+            <div class="solutions-tabs" role="tablist" aria-label="Oblasti usluga">
+              <button type="button" class="solutions-tab is-active" role="tab" aria-selected="true" aria-controls="sol-panel-softver" id="sol-tab-softver" data-sol-tab="softver">
+                Poslovni softver
+              </button>
+              <button type="button" class="solutions-tab" role="tab" aria-selected="false" aria-controls="sol-panel-web" id="sol-tab-web" data-sol-tab="web">
+                Web sajt &amp; Portal
+              </button>
+              <button type="button" class="solutions-tab" role="tab" aria-selected="false" aria-controls="sol-panel-app" id="sol-tab-app" data-sol-tab="app">
+                Aplikacije &amp; Automatizacija
+              </button>
+              <button type="button" class="solutions-tab" role="tab" aria-selected="false" aria-controls="sol-panel-it" id="sol-tab-it" data-sol-tab="it">
+                IT podrška
+              </button>
+            </div>
+          </div>
+
+          <div class="solutions-panels">
+            <!-- Panel 1: Poslovni softver -->
+            <div class="solutions-panel is-active" role="tabpanel" id="sol-panel-softver" aria-labelledby="sol-tab-softver" data-sol-panel="softver">
+              <div class="solutions-panel-copy">
+                <h2 class="solutions-panel-title">Softver koji prati vaš posao — a ne obrnuto.</h2>
+                <p class="solutions-panel-desc">
+                  Kada Excel tabele, papiri i nepovezani fajlovi počnu da prave greške i usporavaju tim, izrađujemo stabilan poslovni softver prilagođen tačno vašim procedurama, sa centralnom bazom i jasnim pravima pristupa.
+                </p>
+                <div class="solutions-panel-actions">
+                  <a class="btn btn--primary btn--sm" href="#kontakt" data-select-service="Razvoj softvera po meri">Zatraži predlog softvera →</a>
+                  <a class="btn btn--secondary btn--sm" href="projekti.html" target="_blank" rel="noopener noreferrer">Pogledaj projekte</a>
+                </div>
+              </div>
+              <ul class="solutions-outcomes">
+                <li><strong>Centralna baza podataka</strong><span>Ceo tim i sve lokacije u svakom trenutku vide tačne i ažurne informacije.</span></li>
+                <li><strong>Kontrola pristupa po ulogama</strong><span>Svaki zaposleni vidi isključivo funkcije za koje je zadužen.</span></li>
+                <li><strong>Dokumenti i izveštaji jednim klikom</strong><span>Automatsko kreiranje izveštaja, potvrda i dokumenata spremnih za štampu.</span></li>
+              </ul>
+            </div>
+
+            <!-- Panel 2: Web sajt & Portal -->
+            <div class="solutions-panel" role="tabpanel" id="sol-panel-web" aria-labelledby="sol-tab-web" data-sol-panel="web" hidden>
+              <div class="solutions-panel-copy">
+                <h2 class="solutions-panel-title">Moderan web sajt koji donosi poverenje i upite.</h2>
+                <p class="solutions-panel-desc">
+                  Dizajniramo i razvijamo brze, reprezentativne kompanijske sajtove, B2B prezentacije i web portale koji izgledaju besprekorno na telefonu i računaru i jasno vode posetioca do kontakta.
+                </p>
+                <div class="solutions-panel-actions">
+                  <a class="btn btn--primary btn--sm" href="#kontakt" data-select-service="Izrada web sajta / web aplikacije">Zatraži ponudu za web sajt →</a>
+                  <a class="btn btn--secondary btn--sm" href="#proces">Kako teče izrada</a>
+                </div>
+              </div>
+              <ul class="solutions-outcomes">
+                <li><strong>Čist, unikatan dizajn</strong><span>Bez zastarelih šablona — vizuelno usklađeno sa identitetom vašeg brenda.</span></li>
+                <li><strong>Brzina i mobilna prilagodljivost</strong><span>Trenutno učitavanje i savršena čitljivost na svim ekranima.</span></li>
+                <li><strong>Spremno za upite i rast</strong><span>Povezane kontakt forme, SSL sigurnost i jednostavna nadogradnja novih stranica.</span></li>
+              </ul>
+            </div>
+
+            <!-- Panel 3: Aplikacije & Automatizacija -->
+            <div class="solutions-panel" role="tabpanel" id="sol-panel-app" aria-labelledby="sol-tab-app" data-sol-panel="app" hidden>
+              <div class="solutions-panel-copy">
+                <h2 class="solutions-panel-title">Uklonite ponavljajući ručni rad u firmi.</h2>
+                <p class="solutions-panel-desc">
+                  Pravimo namenske interne aplikacije i automatizacije koje povezuju prodaju, nabavku, fakture, mejlove i operativu — tako da zaposleni troše vreme na posao, a ne na prepisivanje podataka.
+                </p>
+                <div class="solutions-panel-actions">
+                  <a class="btn btn--primary btn--sm" href="#kontakt" data-select-service="Razvoj aplikacije i automatizacija">Razgovarajmo o automatizaciji →</a>
+                  <a class="btn btn--secondary btn--sm" href="#usluge">Sve usluge</a>
+                </div>
+              </div>
+              <ul class="solutions-outcomes">
+                <li><strong>Ušteda sati svake nedelje</strong><span>Automatsko slanje porudžbina, obrada tabela i generisanje dokumentacije.</span></li>
+                <li><strong>Povezivanje postojećih alata</strong><span>Integracija baza, skenera, email servisa i internih evidencija.</span></li>
+                <li><strong>Skalabilna arhitektura</strong><span>Dodavanje novih funkcija kako se vaš tim i obim posla šire.</span></li>
+              </ul>
+            </div>
+
+            <!-- Panel 4: IT podrška -->
+            <div class="solutions-panel" role="tabpanel" id="sol-panel-it" aria-labelledby="sol-tab-it" data-sol-panel="it" hidden>
+              <div class="solutions-panel-copy">
+                <h2 class="solutions-panel-title">Pouzdana IT pomoć bez čekanja i komplikacija.</h2>
+                <p class="solutions-panel-desc">
+                  Bilo da vam treba tehničko održavanje sistema, podešavanje radnih stanica, rešavanje problema ili savet kako da pametno digitalizujete firmu — dobijate direktnu podršku naših inženjera.
+                </p>
+                <div class="solutions-panel-actions">
+                  <a class="btn btn--primary btn--sm" href="#kontakt" data-select-service="IT podrška i savetovanje">Zakaži IT konsultacije →</a>
+                  <a class="btn btn--secondary btn--sm" href="mailto:ossystembeograd@gmail.com">Piši direktno na email</a>
+                </div>
+              </div>
+              <ul class="solutions-outcomes">
+                <li><strong>Brz odziv istog radnog dana</strong><span>Direktna komunikacija bez automatizovanih tiket redova.</span></li>
+                <li><strong>Stabilnost i sigurnost podataka</strong><span>Redovno održavanje, bekap strategije i pouzdan rad svakog dana.</span></li>
+                <li><strong>Iskreno tehničko savetovanje</strong><span>Predlažemo rešenje koje zaista ima smisla za vaš budžet i tim.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="solutions-trust-bar">
+            <span>Beograd · Radimo sa firmama širom Srbije i regiona</span>
+            <span>Jasan rok i ponuda unapred</span>
+            <span>Direktan rad sa inženjerima</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Naše usluge (#usluge) -->
+    <section class="section section--alt" id="usluge">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Čime se bavimo</div>
+          <h2 class="section-title">Kompletna IT rešenja na jednom mestu</h2>
+          <p class="section-lead">
+            Bilo da vam treba poslovni softver koji zamenjuje ručne tabele, moderan web sajt ili pouzdana IT podrška za firmu — radimo konkretno, pregledno i bez suvišne birokratije.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Razvoj softvera po meri</h3>
+            <p class="feature-desc">
+              Izrađujemo stabilne desktop i web poslovne programe prilagođene tačnom načinu rada vaše firme i vašeg tima.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Centralne baze podataka i rad sa više lokacija i korisničkih uloga</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Zamena sporih Excel tabela i papirnih evidencija čistim sistemom</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Generisanje dokumenata, izveštaja, mejlova i štampe iz aplikacije</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Web development i sajtovi</h3>
+            <p class="feature-desc">
+              Moderan, brz i responzivan web razvoj — od reprezentativnih B2B prezentacija do složenih web portala i aplikacija.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Čist, savremen dizajn prilagođen desktopu, tabletu i mobilnom telefonu</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Brzo učitavanje, tehnički uredan kod i jasna struktura za klijente</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Integracija kontakt formi, kataloga i eksternih servisa</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Aplikacije i automatizacija</h3>
+            <p class="feature-desc">
+              Pravimo namenske interne alate i aplikacije koje povezuju nabavku, prodaju, operativu i administraciju u jedan tok.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Automatizacija rutinskih zadataka, slanja porudžbina i evidencija</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Povezivanje sa bar-kod skenerima, Word/PDF šablonima i bazama</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mogućnost naknadne nadogradnje modula kako vaša firma raste</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">IT podrška i savetovanje</h3>
+            <p class="feature-desc">
+              Pouzdan tehnički partner kada vam treba brza IT pomoć, rešavanje problema u radu, podešavanje sistema ili stručan savet.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Tehnička podrška i održavanje softvera, računara i radnih stanica</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Konsultacije za digitalizaciju i izbor optimalnih alata za tim</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Direktan kontakt sa inženjerima bez čekanja u tiket redovima</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projekti (#projekti) — JEDINO mesto na landing stranici gde stoji projekat OSskladište -->
+    <section class="section" id="projekti">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Projekti</div>
+          <h2 class="section-title">Izdvojeni projekti iz OSSystem radionice</h2>
+          <p class="section-lead">
+            Pored razvoja softvera i web rešenja po meri klijenata, razvijamo i sopstvene specijalizovane poslovne programe.
+          </p>
+        </div>
+
+        <article class="project-spotlight">
+          <div class="project-spotlight-main">
+            <div class="project-spotlight-badges">
+              <span class="project-pill">IZDVOJEN PROJEKAT</span>
+              <span class="project-pill project-pill--subtle">Desktop aplikacija · Centralna baza</span>
+            </div>
+
+            <h3 class="project-spotlight-title">OSskladište — Skladište i fakture</h3>
+            <p class="project-spotlight-desc">
+              Samostalan softverski proizvod za vođenje magacina i kontrolu zaliha po lokacijama. Zamenjuje Excel tabele jednim preglednim sistemom koji spaja šifarnik artikala, trebovanja dobavljačima, prijem skenerom, prenose robe u tranzitu i uloge zaposlenih.
+            </p>
+
+            <ul class="project-highlights">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Šifarnik artikala sa minimalnim količinama i filterom za poručivanje</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Slanje trebovanja dobavljačima na email i evidencija ulaznih faktura</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Prijem iz nabavke skenerom, prenosi između lokacija i izvoz u Word</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Granularne permisije (Administrator, Finansije, Magacioner i prilagođene uloge)</span>
+              </li>
+            </ul>
+
+            <div class="project-spotlight-actions">
+              <a class="btn btn--primary btn--lg" href="osskladiste.html" target="_blank" rel="noopener noreferrer">
+                <span>Otvori stranicu OSskladište</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a class="btn btn--secondary btn--lg" href="osskladiste.html#demo" target="_blank" rel="noopener noreferrer">Zakaži demo</a>
+            </div>
+          </div>
+
+          <div class="project-spotlight-side" aria-label="Moduli projekta OSskladište">
+            <div class="module-preview-head">
+              <span class="module-preview-title">Moduli u aplikaciji</span>
+              <span class="module-preview-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Spremno za uvođenje</span>
+              </span>
+            </div>
+
+            <div class="module-chip-grid">
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">01</span>
+                <div>
+                  <strong>Šifarnik artikala</strong>
+                  <span>Automatske šifre i min. zalihe</span>
+                </div>
+              </div>
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">02</span>
+                <div>
+                  <strong>Lista artikala</strong>
+                  <span>Stanje uživo po lokacijama</span>
+                </div>
+              </div>
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">03</span>
+                <div>
+                  <strong>Trebovanja</strong>
+                  <span>Slanje na email i ulazne fakture</span>
+                </div>
+              </div>
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">04</span>
+                <div>
+                  <strong>Prijem iz nabavke</strong>
+                  <span>Skener i kontrola razlika</span>
+                </div>
+              </div>
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">05</span>
+                <div>
+                  <strong>Dokumenti &amp; prenosi</strong>
+                  <span>Tranzit, povratnice i Word</span>
+                </div>
+              </div>
+              <div class="module-chip">
+                <span class="module-chip-num tabular-nums">06</span>
+                <div>
+                  <strong>Permisije &amp; lokacije</strong>
+                  <span>Kontrola pristupa po ulozi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 specijalizovana demo sistema za različite delatnosti (otvaraju se u novom prozoru) -->
+        <div class="projects-suite-grid" aria-label="Rešenja za različite delatnosti">
+          <article class="suite-card">
+            <div>
+              <div class="suite-card-top">
+                <span class="project-pill">AUTO-SERVISI · VULKANIZERI</span>
+                <span class="project-pill project-pill--subtle">Live Demo</span>
+              </div>
+              <h3 class="suite-card-title">Digitalna servisna knjižica za auto-servise</h3>
+              <p class="suite-card-desc">
+                Evidencija vozila po registraciji, kompletna istorija servisa, praćenje kilometraže i brzi podsetnik za sledeći mali ili veliki servis.
+              </p>
+              <div class="suite-card-tags">
+                <span class="suite-tag">Pretraga po tablicama</span>
+                <span class="suite-tag">Radni nalozi</span>
+                <span class="suite-tag">SMS/Viber podsetnik</span>
+              </div>
+            </div>
+            <div class="suite-card-foot">
+              <span class="contact-direct-meta">Spremno za prilagođavanje</span>
+              <a class="suite-card-link" href="servis.html" target="_blank" rel="noopener noreferrer">
+                <span>Otvori prezentaciju</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <div class="suite-card-top">
+                <span class="project-pill">SALONI · ORDINACIJE · TERETANE</span>
+                <span class="project-pill project-pill--subtle">Live Demo</span>
+              </div>
+              <h3 class="suite-card-title">Online zakazivanje termina bez provizije</h3>
+              <p class="suite-card-desc">
+                Ultra-brz web sajt sa ugrađenim kalendarom zakazivanja. Klijenti sami biraju uslugu i slobodan termin za 20 sekundi, bez dopisivanja u DM-u.
+              </p>
+              <div class="suite-card-tags">
+                <span class="suite-tag">Kalendar termina</span>
+                <span class="suite-tag">Izbor zaposlenog</span>
+                <span class="suite-tag">0% provizije</span>
+              </div>
+            </div>
+            <div class="suite-card-foot">
+              <span class="contact-direct-meta">Spremno za prilagođavanje</span>
+              <a class="suite-card-link" href="termin.html" target="_blank" rel="noopener noreferrer">
+                <span>Otvori prezentaciju</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <div class="suite-card-top">
+                <span class="project-pill">KAFIĆI · RESTORANI · BRZA HRANA</span>
+                <span class="project-pill project-pill--subtle">Live Demo</span>
+              </div>
+              <h3 class="suite-card-title">Brzi interaktivni QR meni</h3>
+              <p class="suite-card-desc">
+                Digitalni meni koji se na telefonu otvara za pola sekunde bez zumiranja PDF-a, sa kategorijama, pretragom i brzim admin izmenama cena.
+              </p>
+              <div class="suite-card-tags">
+                <span class="suite-tag">Instant učitavanje</span>
+                <span class="suite-tag">Admin izmena cena</span>
+                <span class="suite-tag">Dnevne akcije</span>
+              </div>
+            </div>
+            <div class="suite-card-foot">
+              <span class="contact-direct-meta">Spremno za prilagođavanje</span>
+              <a class="suite-card-link" href="meni.html" target="_blank" rel="noopener noreferrer">
+                <span>Otvori prezentaciju</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <div class="suite-card-top">
+                <span class="project-pill">STOLARIJA · ADAPTACIJE · KLIME</span>
+                <span class="project-pill project-pill--subtle">Live Demo</span>
+              </div>
+              <h3 class="suite-card-title">Kalkulator cene i PDF ponuda</h3>
+              <p class="suite-card-desc">
+                Interaktivni kalkulator za sajt koji kupcu odmah daje okvirnu cenu po kvadratu i opcijama, a firmi jednim klikom pravi čistu PDF ponudu.
+              </p>
+              <div class="suite-card-tags">
+                <span class="suite-tag">Kalkulator uživo</span>
+                <span class="suite-tag">Filtrirani upiti</span>
+                <span class="suite-tag">PDF ponuda</span>
+              </div>
+            </div>
+            <div class="suite-card-foot">
+              <span class="contact-direct-meta">Spremno za prilagođavanje</span>
+              <a class="suite-card-link" href="ponuda.html" target="_blank" rel="noopener noreferrer">
+                <span>Otvori prezentaciju</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="project-custom-card">
+          <div>
+            <span class="project-pill project-pill--subtle">RAZVOJ PO MERI · B2B</span>
+            <h3 class="project-custom-title">Potreban vam je softver, aplikacija ili web sajt za vašu firmu?</h3>
+            <p class="project-custom-desc">
+              Ispričajte nam koji proces želite da ubrzate ili kakvo web rešenje vam treba — pripremićemo jasan tehnički predlog, rok i ponudu bez obaveza.
+            </p>
+          </div>
+          <a class="btn btn--secondary btn--lg" href="#kontakt">Pošalji upit za projekat</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Kako radimo (#proces) — Jasna vizuelna traka sklapanja softvera od koda do gotovog proizvoda -->
+    <section class="section section--alt" id="proces">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Kako nastaje gotov softver</div>
+          <h2 class="section-title">Od prve linije koda do stabilnog sistema</h2>
+          <p class="section-lead">
+            Svaki projekat prolazi kroz jasan, merljiv inženjerski proces — bez nagađanja, bez skrivenih troškova i sa punim uvidom u svaku fazu.
+          </p>
+        </div>
+
+        <!-- Interaktivna vizuelna pipeline traka koja se sklapa pri ulasku u sekciju -->
+        <div class="pipeline-strip" id="pipeline-strip" aria-label="Faze izrade softvera">
+          <div class="pipeline-line" aria-hidden="true">
+            <div class="pipeline-line-fill" id="pipeline-line-fill"></div>
+          </div>
+          <ol class="pipeline-nodes">
+            <li class="pipeline-node" data-pipe-step="0">
+              <div class="pipeline-badge tabular-nums">01</div>
+              <strong class="pipeline-name">Analiza &amp; Arhitektura</strong>
+              <span class="pipeline-sub">Plan baze, ekrana i toka rada</span>
+            </li>
+            <li class="pipeline-node" data-pipe-step="1">
+              <div class="pipeline-badge tabular-nums">02</div>
+              <strong class="pipeline-name">Programiranje</strong>
+              <span class="pipeline-sub">Čist kôd, API i korisnički interfejs</span>
+            </li>
+            <li class="pipeline-node" data-pipe-step="2">
+              <div class="pipeline-badge tabular-nums">03</div>
+              <strong class="pipeline-name">Testiranje &amp; QA</strong>
+              <span class="pipeline-sub">Provera brzine, sigurnosti i detalja</span>
+            </li>
+            <li class="pipeline-node pipeline-node--final" data-pipe-step="3">
+              <div class="pipeline-badge">✓</div>
+              <strong class="pipeline-name">Gotov proizvod</strong>
+              <span class="pipeline-sub">Puštanje u rad, obuka i IT podrška</span>
+            </li>
+          </ol>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">01</span>
+              <span class="step-phase">Korak 1</span>
+            </div>
+            <h3 class="step-title">Analiza problema i tehnički predlog</h3>
+            <p class="step-desc">
+              Slušamo kako vaša firma funkcioniše u praksi, definišemo tačne zahteve i dajemo konkretan plan izrade sa jasnim rokom i cenom.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">02</span>
+              <span class="step-phase">Korak 2</span>
+            </div>
+            <h3 class="step-title">Razvoj, dizajn i pregled uživo</h3>
+            <p class="step-desc">
+              Gradimo softver, aplikaciju ili web sajt po fazama tako da u svakom trenutku vidite realan napredak i možete dati povratne informacije.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">03</span>
+              <span class="step-phase">Korak 3</span>
+            </div>
+            <h3 class="step-title">Puštanje u rad, obuka i IT podrška</h3>
+            <p class="step-desc">
+              Postavljamo sistem u rad, pomažemo vašem timu da se brzo uhoda i ostajemo dostupni za održavanje, nadogradnje i tehničku pomoć.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Kontakt forma (#kontakt) -->
+    <section class="section" id="kontakt">
+      <div class="container demo-grid">
+        <div class="demo-info">
+          <div class="section-header">
+            <div class="section-eyebrow">Kontakt i konsultacije</div>
+            <h2 class="section-title">Razgovarajmo o vašem softveru, sajtu ili IT podršci</h2>
+            <p class="section-lead">
+              Pošaljite nam kratak opis onoga što vam je potrebno — bilo da želite razvoj aplikacije po meri, moderan web sajt ili pouzdanu IT podršku za firmu.
+            </p>
+          </div>
+
+          <ul class="demo-benefits">
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Besplatne inicijalne konsultacije i iskrena procena najboljeg rešenja</span>
+            </li>
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Direktna komunikacija sa timom koji razvija vaš sistem</span>
+            </li>
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Odgovor istog radnog dana na email ili telefon</span>
+            </li>
+          </ul>
+
+          <div class="contact-direct-card">
+            <span class="contact-direct-label">Direktan email kompanije</span>
+            <a class="contact-direct-email" href="mailto:ossystembeograd@gmail.com">ossystembeograd@gmail.com</a>
+            <span class="contact-direct-meta">Beograd, Srbija · Pon–Pet, 08:00–17:00</span>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form class="demo-form" id="demo-form" name="ossystem-kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="ossystem-kontakt">
+            <input type="hidden" name="subject" value="Novi upit sa sajta OSSystem (%{submissionId})">
+            <p class="sr-only" aria-hidden="true">
+              <label>Ne popunjavajte ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <div class="form-summary-error" id="form-summary-error" role="alert" hidden>
+              Proverite označena polja i pokušajte ponovo.
+            </div>
+
+            <div class="form-field" data-field="fullName">
+              <label class="form-label" for="fullName">
+                <span>Ime i prezime<span class="form-required" aria-hidden="true">*</span></span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="fullName"
+                name="fullName"
+                autocomplete="name"
+                placeholder="npr. Marko Jovanović"
+                required
+                aria-required="true"
+                aria-describedby="fullName-error"
+              >
+              <span class="form-error" id="fullName-error" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field" data-field="company">
+                <label class="form-label" for="company">
+                  <span>Naziv firme<span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="company"
+                  name="company"
+                  autocomplete="organization"
+                  placeholder="npr. TehnoLogistik d.o.o."
+                  required
+                  aria-required="true"
+                  aria-describedby="company-error"
+                >
+                <span class="form-error" id="company-error" role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field="email">
+                <label class="form-label" for="email">
+                  <span>Poslovni email<span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="npr. marko@firma.rs"
+                  required
+                  aria-required="true"
+                  aria-describedby="email-error"
+                >
+                <span class="form-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field" data-field="phone">
+                <label class="form-label" for="phone">
+                  <span>Telefon<span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  placeholder="npr. +381 64 123 4567"
+                  required
+                  aria-required="true"
+                  aria-describedby="phone-error"
+                >
+                <span class="form-error" id="phone-error" role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field="service">
+                <label class="form-label" for="service">
+                  <span>Oblast upita</span>
+                </label>
+                <select class="form-input form-select" id="service" name="service">
+                  <option value="Razvoj softvera po meri">Razvoj softvera po meri</option>
+                  <option value="Izrada web sajta / web aplikacije">Izrada web sajta / web aplikacije</option>
+                  <option value="Razvoj aplikacije i automatizacija">Razvoj aplikacije i automatizacija</option>
+                  <option value="IT podrška i savetovanje">IT podrška i savetovanje</option>
+                  <option value="Opšti upit / saradnja">Opšti upit / saradnja</option>
+                </select>
+                <span class="form-error" id="service-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field" data-field="note">
+              <label class="form-label" for="note">
+                <span>Kratak opis projekta ili potrebe (opciono)</span>
+              </label>
+              <textarea
+                class="form-textarea"
+                id="note"
+                name="note"
+                rows="4"
+                placeholder="npr. Potreban nam je moderan web sajt za firmu ili interni softver za praćenje porudžbina i klijenata."
+                aria-describedby="note-error"
+              ></textarea>
+              <span class="form-error" id="note-error" role="alert"></span>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--full" type="submit">
+              Pošalji upit OSSystem timu
+            </button>
+          </form>
+
+          <div
+            class="form-confirmation"
+            id="form-confirmation"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            hidden
+          >
+            <div class="confirmation-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="confirmation-title">Upit je uspešno zabeležen</h3>
+              <p class="confirmation-text">
+                Hvala vam! Primili smo vaše podatke i javićemo vam se istog radnog dana. Za hitna pitanja pišite nam direktno na <a class="inline-email-link" href="mailto:ossystembeograd@gmail.com">ossystembeograd@gmail.com</a>.
+              </p>
+            </div>
+
+            <div>
+              <div class="confirmation-summary-title">Pregled poslatih podataka</div>
+              <dl class="confirmation-summary">
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Ime i prezime:</dt>
+                  <dd class="confirmation-val" id="confirm-fullName"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Firma:</dt>
+                  <dd class="confirmation-val" id="confirm-company"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Poslovni email:</dt>
+                  <dd class="confirmation-val" id="confirm-email"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Telefon:</dt>
+                  <dd class="confirmation-val" id="confirm-phone"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Oblast:</dt>
+                  <dd class="confirmation-val" id="confirm-service"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Opis:</dt>
+                  <dd class="confirmation-val" id="confirm-note"></dd>
+                </div>
+              </dl>
+            </div>
+
+            <button type="button" class="btn btn--secondary btn--full" id="reset-demo-form">
+              Pošalji novi upit
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#vrh" aria-label="OSSystem — povratak na vrh">
+            <img class="brand-logo-img" src="assets/ossystem-logo.png" alt="" width="34" height="34" aria-hidden="true">
+            <span class="brand-name">OS<span>System</span></span>
+          </a>
+          <p class="footer-desc">
+            OSSystem je IT kompanija iz Beograda za razvoj poslovnih softvera po meri, aplikacija, web rešenja i tehničku podršku firmama.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigacija</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#usluge">Usluge</a></li>
+            <li><a class="footer-link" href="projekti.html" target="_blank" rel="noopener noreferrer">Projekti</a></li>
+            <li><a class="footer-link" href="#proces">Kako radimo</a></li>
+            <li><a class="footer-link" href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Kontakt</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="mailto:ossystembeograd@gmail.com">ossystembeograd@gmail.com</a></li>
+            <li class="footer-meta-item">Beograd, Srbija</li>
+            <li class="footer-meta-item">Pon–Pet, 08:00–17:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 OSSystem. Sva prava zadržana.</p>
+        <p>IT softveri, aplikacije, web razvoj i podrška</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lebdeće CTA dugme u donjem desnom uglu (uvek vidljivo pri skrolovanju) -->
+  <a class="floating-contact-btn" href="#kontakt" aria-label="Kontaktirajte nas — skok na kontakt formu">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Kontaktirajte nas</span>
+  </a>
+
+  <script src="script.js?v=2" defer></script>
+</body>
+</html>

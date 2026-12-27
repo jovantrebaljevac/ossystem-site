@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online zakazivanje termina | OSSystem</title>
+  <meta name="description" content="Online zakazivanje: brz sajt i online zakazivanje termina bez provizije za salone, ordinacije, teretane i uslužne delatnosti." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-wrap { padding: 120px 0 80px; }
+    .demo-hero { max-width: 780px; margin-bottom: 40px; }
+    .booking-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 24, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    @media (max-width: 860px) { .booking-shell { grid-template-columns: 1fr; } }
+    .step-label { font-size: 0.82rem; font-weight: 700; color: #22d3ee; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .choice-btn {
+      text-align: left;
+      background: rgba(6, 10, 18, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .choice-btn strong { display: block; font-size: 0.95rem; color: #f8fafc; }
+    .choice-btn span { font-size: 0.82rem; color: #94a3b8; }
+    .choice-btn.active { border-color: #22d3ee; background: rgba(34, 211, 238, 0.1); }
+    .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .slot-btn {
+      background: rgba(6, 10, 18, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 11px;
+      color: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn.active { background: #22d3ee; color: #060a12; border-color: #22d3ee; }
+    .summary-card {
+      background: rgba(6, 10, 18, 0.78);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .demo-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .confirm-banner {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OS</span>
+        <span class="brand-text">OSSystem</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Navigacija">
+        <a class="nav-link" href="index.html#projekti">Svi projekti</a>
+        <a class="nav-link" href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="index.html#kontakt">Zakaži uvođenje</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <div class="container">
+      <div class="demo-hero">
+        <span class="project-pill">INTERAKTIVNI DEMO · SALONI, ORDINACIJE &amp; STUDIJI</span>
+        <h1 class="section-title" style="margin-top: 14px;">Online zakazivanje termina bez provizije</h1>
+        <p class="section-lead">
+          Nema više dopisivanja po Instagramu i propuštenih poziva. Kupac sam izabere uslugu, zaposlenog i slobodan sat — vi dobijate potvrđen termin.
+        </p>
+      </div>
+
+      <section class="booking-shell" aria-label="Interaktivno zakazivanje">
+        <div>
+          <div class="step-label">1. Izaberi uslugu</div>
+          <div class="choice-grid" id="serviceChoices">
+            <button type="button" class="choice-btn active" data-service="Šišanje i stilizovanje" data-price="1.800 RSD">
+              <strong>Šišanje i stilizovanje</strong><span>30 min · 1.800 RSD</span>
+            </button>
+            <button type="button" class="choice-btn" data-service="Kompletan tretman" data-price="3.200 RSD">
+              <strong>Kompletan tretman</strong><span>60 min · 3.200 RSD</span>
+            </button>
+            <button type="button" class="choice-btn" data-service="Konsultacija / Pregled" data-price="2.500 RSD">
+              <strong>Konsultacija / Pregled</strong><span>30 min · 2.500 RSD</span>
+            </button>
+            <button type="button" class="choice-btn" data-service="Individualni trening" data-price="2.000 RSD">
+              <strong>Individualni trening</strong><span>60 min · 2.000 RSD</span>
+            </button>
+          </div>
+
+          <div class="step-label">2. Slobodni termini za sutra</div>
+          <div class="slots-grid" id="slotChoices">
+            <button type="button" class="slot-btn" data-time="09:30">09:30</button>
+            <button type="button" class="slot-btn active" data-time="11:00">11:00</button>
+            <button type="button" class="slot-btn" data-time="12:30">12:30</button>
+            <button type="button" class="slot-btn" data-time="15:00">15:00</button>
+            <button type="button" class="slot-btn" data-time="17:30">17:30</button>
+            <button type="button" class="slot-btn" data-time="19:00">19:00</button>
+          </div>
+        </div>
+
+        <form class="summary-card" id="bookingForm">
+          <div>
+            <div class="step-label">3. Pregled i potvrda (Probaj uživo)</div>
+            <p style="margin: 0 0 14px; color: #cbd5e1;">
+              Usluga: <strong id="sumService" style="color:#f8fafc;">Šišanje i stilizovanje</strong><br />
+              Termin: <strong id="sumTime" style="color:#22d3ee;">Sutra u 11:00h</strong><br />
+              Cena: <strong id="sumPrice" style="color:#f8fafc;">1.800 RSD</strong>
+            </p>
+            <input class="demo-input" id="clientName" type="text" placeholder="Vaše ime" required />
+            <input class="demo-input" id="clientPhone" type="tel" placeholder="Broj telefona (npr. 064 123 4567)" required />
+            <div class="confirm-banner" id="confirmBanner"></div>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit">Potvrdi termin odmah</button>
+        </form>
+      </section>
+
+      <article class="project-custom-card" style="margin-top: 32px;">
+        <div>
+          <span class="project-pill project-pill--subtle">0% PROVIZIJE PO REZERVACIJI</span>
+          <h2 class="project-custom-title">Hoćete svoj sajt i kalendar zakazivanja pod vašim brendom?</h2>
+          <p class="project-custom-desc">Pravimo brzu verziju za vaš salon, ordinaciju ili studio sa automatskim obaveštenjima na email ili telefon.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="index.html#kontakt">Zatraži sistem zakazivanja za firmu</a>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    let selectedService = 'Šišanje i stilizovanje';
+    let selectedPrice = '1.800 RSD';
+    let selectedTime = '11:00';
+
+    const sumService = document.getElementById('sumService');
+    const sumTime = document.getElementById('sumTime');
+    const sumPrice = document.getElementById('sumPrice');
+    const banner = document.getElementById('confirmBanner');
+
+    document.querySelectorAll('#serviceChoices .choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceChoices .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedService = btn.dataset.service;
+        selectedPrice = btn.dataset.price;
+        sumService.textContent = selectedService;
+        sumPrice.textContent = selectedPrice;
+      });
+    });
+
+    document.querySelectorAll('#slotChoices .slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#slotChoices .slot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTime = btn.dataset.time;
+        sumTime.textContent = `Sutra u ${selectedTime}h`;
+      });
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      banner.style.display = 'block';
+      banner.textContent = `Uspešno zakazano za ${name}: ${selectedService}, sutra u ${selectedTime}h.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator cene i PDF ponuda | OSSystem</title>
+  <meta name="description" content="Kalkulator ponude: interaktivni kalkulator cene radova za sajt i brzo generisanje PDF ponude za stolariju, adaptacije i majstorske firme." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-wrap { padding: 120px 0 80px; }
+    .demo-hero { max-width: 780px; margin-bottom: 36px; }
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 24, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    @media (max-width: 860px) { .calc-shell { grid-template-columns: 1fr; } }
+    .field-label { display: block; font-size: 0.88rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; }
+    .demo-input, .demo-select {
+      width: 100%;
+      background: rgba(6, 10, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .quote-preview {
+      background: rgba(6, 10, 18, 0.82);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .quote-price { font-size: 2.35rem; font-weight: 800; color: #22d3ee; letter-spacing: -0.02em; }
+    .quote-lines { border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 14px; font-size: 0.92rem; color: #cbd5e1; line-height: 1.7; }
+    @media print {
+      header, .project-custom-card, .calc-controls { display: none !important; }
+      body { background: #fff; color: #000; }
+      .calc-shell { grid-template-columns: 1fr; border: none; background: #fff; }
+      .quote-preview { background: #fff; color: #000; border: 1px solid #ccc; }
+      .quote-price { color: #000; }
+      .quote-lines { color: #222; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OS</span>
+        <span class="brand-text">OSSystem</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Navigacija">
+        <a class="nav-link" href="index.html#projekti">Svi projekti</a>
+        <a class="nav-link" href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="index.html#kontakt">Zakaži uvođenje</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <div class="container">
+      <div class="demo-hero">
+        <span class="project-pill">INTERAKTIVNI DEMO · STOLARIJA, ADAPTACIJE &amp; KLIME</span>
+        <h1 class="section-title" style="margin-top: 14px;">Kalkulator cene i PDF ponuda</h1>
+        <p class="section-lead">
+          Kupac sam izračuna okvirnu cenu na sajtu pre nego što vas pozove — vi dobijate već informisanog klijenta i gotovu PDF ponudu jednim klikom.
+        </p>
+      </div>
+
+      <section class="calc-shell" aria-label="Kalkulator ponude">
+        <div class="calc-controls">
+          <label class="field-label" for="workType">Vrsta radova / usluge</label>
+          <select class="demo-select" id="workType">
+            <option value="145">PVC stolarija sa ugradnjom (145 € / m²)</option>
+            <option value="18">Gletovanje i krečenje (18 € / m²)</option>
+            <option value="95">Klima uređaj + montaža (95 € po jedinici × faktor)</option>
+          </select>
+
+          <label class="field-label" for="areaInput">Kvadratura / Količina (m² ili kom)</label>
+          <input class="demo-input" id="areaInput" type="number" min="1" value="24" />
+
+          <label class="check-row"><input type="checkbox" id="optDemontaza" checked /> Demontaža i odvoz starog materijala (+12%)</label>
+          <label class="check-row"><input type="checkbox" id="optHitno" /> Prioritetna ugradnja u roku od 5 dana (+10%)</label>
+        </div>
+
+        <div class="quote-preview">
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:#22d3ee; text-transform:uppercase; letter-spacing:0.06em;">Okvirna procena ponude</div>
+            <div class="quote-price" id="quoteTotal">3.898 €</div>
+            <div class="quote-lines" id="quoteLines"></div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn--primary" onclick="window.print()">Sačuvaj kao PDF ponudu</button>
+            <a class="btn btn--secondary" href="index.html#kontakt">Želim ovo na mom sajtu</a>
+          </div>
+        </div>
+      </section>
+
+      <article class="project-custom-card" style="margin-top: 32px;">
+        <div>
+          <span class="project-pill project-pill--subtle">MANJE PRAZNIH POZIVA, VIŠE POSLA</span>
+          <h2 class="project-custom-title">Prilagođavamo formule i PDF izgled tačno vašem cenovniku.</h2>
+          <p class="project-custom-desc">Svaka ponuda može automatski da stigne i vama na email sa kontakt telefonom kupca.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="index.html#kontakt">Zatraži kalkulator ponude</a>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const workType = document.getElementById('workType');
+    const areaInput = document.getElementById('areaInput');
+    const optDem = document.getElementById('optDemontaza');
+    const optHit = document.getElementById('optHitno');
+    const totalEl = document.getElementById('quoteTotal');
+    const linesEl = document.getElementById('quoteLines');
+
+    function recalc() {
+      const rate = Number(workType.value) || 0;
+      const qty = Math.max(1, Number(areaInput.value) || 1);
+      const base = rate * qty;
+      const dem = optDem.checked ? base * 0.12 : 0;
+      const hit = optHit.checked ? base * 0.10 : 0;
+      const total = Math.round(base + dem + hit);
+
+      totalEl.textContent = `${total.toLocaleString('sr-RS')} €`;
+      linesEl.innerHTML = `
+        Osnovni radovi (${qty} jed. × ${rate} €): <strong>${Math.round(base)} €</strong><br/>
+        Demontaža i odvoz: <strong>${optDem.checked ? Math.round(dem) + ' €' : 'Nije uključeno'}</strong><br/>
+        Prioritetni rok: <strong>${optHit.checked ? Math.round(hit) + ' €' : 'Standardni rok'}</strong>
+      `;
+    }
+
+    [workType, areaInput, optDem, optHit].forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  </script>
+</body>
+</html>

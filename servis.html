@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digitalna servisna knjižica za auto-servise | OSSystem</title>
+  <meta name="description" content="Digitalna servisna knjižica: digitalna servisna knjižica, pretraga po tablicama i radni nalozi za auto-servise, vulkanizere i detailing centre." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-wrap { padding: 120px 0 80px; }
+    .demo-hero { max-width: 780px; margin-bottom: 40px; }
+    .demo-panel {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 24, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .demo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .demo-search {
+      flex: 1 1 280px;
+      display: flex;
+      gap: 10px;
+    }
+    .demo-input {
+      width: 100%;
+      background: rgba(6, 10, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .demo-input:focus { outline: none; border-color: #22d3ee; }
+    .plate-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .plate-chip {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .plate-chip.active, .plate-chip:hover {
+      border-color: #22d3ee;
+      color: #22d3ee;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+    }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+    .record-list { display: flex; flex-direction: column; gap: 12px; }
+    .record-item {
+      background: rgba(6, 10, 18, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .record-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .record-plate {
+      font-weight: 700;
+      color: #22d3ee;
+      letter-spacing: 0.04em;
+    }
+    .record-km { font-size: 0.85rem; color: #94a3b8; }
+    .record-title { font-weight: 600; color: #f8fafc; margin-bottom: 4px; }
+    .record-note { font-size: 0.9rem; color: #cbd5e1; margin: 0; }
+    .add-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .add-box h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">OS</span>
+        <span class="brand-text">OSSystem</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Navigacija">
+        <a class="nav-link" href="index.html#projekti">Svi projekti</a>
+        <a class="nav-link" href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="index.html#kontakt">Zakaži uvođenje</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <div class="container">
+      <div class="demo-hero">
+        <span class="project-pill">INTERAKTIVNI DEMO · AUTO-SERVISI &amp; VULKANIZERI</span>
+        <h1 class="section-title" style="margin-top: 14px;">Digitalna servisna knjižica za auto-servise</h1>
+        <p class="section-lead">
+          Zamenite papirne sveske brzim sistemom: pretražite vozilo po registarskoj tablici, pogledajte istoriju servisa i dodajte novi radni nalog za 15 sekundi.
+        </p>
+      </div>
+
+      <section class="demo-panel" aria-label="Interaktivni demo Digitalna servisna knjižica">
+        <div class="demo-toolbar">
+          <div class="demo-search">
+            <input id="plateSearch" class="demo-input" type="text" placeholder="Pretraži tablicu ili vozilo (npr. BG-248-KL)..." />
+          </div>
+          <div class="plate-chips" id="plateChips">
+            <button type="button" class="plate-chip active" data-q="">Sva vozila</button>
+            <button type="button" class="plate-chip" data-q="BG-248-KL">BG-248-KL</button>
+            <button type="button" class="plate-chip" data-q="NS-912-TR">NS-912-TR</button>
+            <button type="button" class="plate-chip" data-q="BG-774-MP">BG-774-MP</button>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="record-list" id="recordList"></div>
+
+          <form class="add-box" id="addServiceForm">
+            <h3>+ Dodaj novi servisni nalog (Probaj uživo)</h3>
+            <input class="demo-input" id="fPlate" type="text" placeholder="Tablica (npr. BG-505-AA)" required />
+            <input class="demo-input" id="fCar" type="text" placeholder="Vozilo (npr. Škoda Octavia 2.0 TDI)" required />
+            <input class="demo-input" id="fKm" type="text" placeholder="Kilometraža (npr. 184.200 km)" required />
+            <input class="demo-input" id="fWork" type="text" placeholder="Urađeno (npr. Mali servis + prednje pločice)" required />
+            <button class="btn btn--primary" type="submit">Sačuvaj u istoriju servisa</button>
+          </form>
+        </div>
+      </section>
+
+      <article class="project-custom-card" style="margin-top: 32px;">
+        <div>
+          <span class="project-pill project-pill--subtle">PRILAGOĐAVANJE ZA VAŠ SERVIS</span>
+          <h2 class="project-custom-title">Želite ovakav sistem sa vašim logom i SMS/Viber podsetnicima?</h2>
+          <p class="project-custom-desc">Uvodimo kompletan sistem za 3–5 dana, prilagođen vašem broju dizalica, majstora i načinu rada.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="index.html#kontakt">Zatraži ponudu za servis</a>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const records = [
+      { plate: 'BG-248-KL', car: 'VW Golf 7 2.0 TDI', km: '196.400 km', date: '04.12.2026', work: 'Mali servis (Castrol 5W-30 + svi filteri) + zamena zadnjih diskova', next: 'Sledeći servis: 206.400 km' },
+      { plate: 'NS-912-TR', car: 'Audi A4 B9', km: '142.000 km', date: '01.12.2026', work: 'Veliki servis (set zupčastog + vodena pumpa) + reglaža trapa', next: 'Sledeći mali servis: 152.000 km' },
+      { plate: 'BG-774-MP', car: 'BMW 320d', km: '218.500 km', date: '28.11.2026', work: 'Montaža zimskih guma + balansiranje + kontrola akumulatora', next: 'Provera trapa za 6 meseci' }
+    ];
+
+    const listEl = document.getElementById('recordList');
+    const searchEl = document.getElementById('plateSearch');
+    const chips = document.querySelectorAll('.plate-chip');
+
+    function render(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = records.filter(r =>
+        r.plate.toLowerCase().includes(q) ||
+        r.car.toLowerCase().includes(q) ||
+        r.work.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="record-item"><p class="record-note">Nema pronađenih naloga za zadatu pretragu.</p></div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(r => `
+        <div class="record-item">
+          <div class="record-head">
+            <span class="record-plate">${r.plate} · ${r.car}</span>
+            <span class="record-km">${r.date} · ${r.km}</span>
+          </div>
+          <div class="record-title">${r.work}</div>
+          <p class="record-note">${r.next}</p>
+        </div>
+      `).join('');
+    }
+
+    searchEl.addEventListener('input', e => render(e.target.value));
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      ch.classList.add('active');
+      searchEl.value = ch.dataset.q;
+      render(ch.dataset.q);
+    }));
+
+    document.getElementById('addServiceForm').addEventListener('submit', e => {
+      e.preventDefault();
+      records.unshift({
+        plate: document.getElementById('fPlate').value.toUpperCase(),
+        car: document.getElementById('fCar').value,
+        km: document.getElementById('fKm').value,
+        date: 'Danas',
+        work: document.getElementById('fWork').value,
+        next: 'Podsetnik automatski zakazan za +10.000 km'
+      });
+      e.target.reset();
+      searchEl.value = '';
+      chips.forEach(c => c.classList.remove('active'));
+      chips[0].classList.add('active');
+      render('');
+    });
+
+    render();
+  </script>
+</body>
+</html>

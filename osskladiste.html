@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSskladište by OSSystem — Softver za skladište, zalihe, trebovanja i fakture</title>
+  <meta name="description" content="OSskladište (proizvod kompanije OSSystem) je aplikacija povezana na centralnu bazu za vođenje magacina, praćenje zaliha po lokacijama, trebovanja dobavljačima, prijem iz nabavke i kontrolu ulaznih faktura.">
+  <meta name="theme-color" content="#090d12">
+  <link rel="icon" type="image/png" href="assets/ossystem-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#glavni-sadrzaj">Preskoči na glavni sadržaj</a>
+
+  <!-- 1. Header / Navigacija -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="OSSystem — glavna stranica kompanije">
+        <img class="brand-logo-img" src="assets/ossystem-logo.png" alt="" width="34" height="34" aria-hidden="true">
+        <span class="brand-name">OS<span>System</span></span>
+        <span class="brand-subpill">OSskladište</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Glavna navigacija">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">← OSSystem</a></li>
+          <li><a class="nav-link" href="#prednosti">Prednosti</a></li>
+          <li><a class="nav-link" href="#funkcije">Funkcije</a></li>
+          <li><a class="nav-link" href="#kako-radi">Kako radi</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="#demo">Zakaži demo</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Otvori meni"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="build-progress-rail" aria-hidden="true">
+      <div class="build-progress-bar" id="build-progress-bar"></div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobilna navigacija" hidden>
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="index.html">← Nazad na OSSystem</a></li>
+      <li><a class="mobile-nav-link" href="#prednosti">Prednosti</a></li>
+      <li><a class="mobile-nav-link" href="#funkcije">Funkcije</a></li>
+      <li><a class="mobile-nav-link" href="#kako-radi">Kako radi</a></li>
+    </ul>
+    <a class="btn btn--primary btn--full" href="#demo">Zakaži demo</a>
+  </nav>
+
+  <main id="glavni-sadrzaj">
+    <!-- 2. Hero sekcija -->
+    <section class="hero" id="vrh">
+      <div class="container hero-inner">
+        <nav class="product-breadcrumb" aria-label="Putanja stranice">
+          <a href="index.html">OSSystem</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#projekti">Projekti</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">OSskladište</span>
+        </nav>
+
+        <div class="hero-top">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>Prvi proizvod OSSystem-a · OSskladište (Skladište i fakture)</span>
+            </div>
+
+            <h1 class="hero-title">
+              Potpuna kontrola magacina, nabavke i prenosa robe — <span class="text-accent">bez Excel tabela.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Aplikacija OSSkladište povezuje sva vaša skladišta u jednu centralnu bazu. Pratite stanje artikala po lokacijama, šaljite trebovanja dobavljačima na email, proveravajte prijem skenerom i kontrolišite ulazne fakture bez papira i grešaka.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn--primary btn--lg" href="#demo">
+                <span>Zakaži besplatnu demo prezentaciju</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a class="btn btn--secondary btn--lg" href="#funkcije">Pogledaj funkcije</a>
+            </div>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="hero-metric-card">
+              <dt class="sr-only">Automatsko trebovanje</dt>
+              <dd class="hero-metric-value tabular-nums">1 klik</dd>
+              <dd class="hero-metric-label">povlačenje svih artikala ispod minimuma u trebovanje</dd>
+            </div>
+            <div class="hero-metric-card">
+              <dt class="sr-only">Uvid u zalihe i tranzit</dt>
+              <dd class="hero-metric-value tabular-nums">100% uvid</dd>
+              <dd class="hero-metric-label">u robu na stanju i u tranzitu između lokacija</dd>
+            </div>
+            <div class="hero-metric-card">
+              <dt class="sr-only">Kontrola pristupa</dt>
+              <dd class="hero-metric-value tabular-nums">3+ uloge</dd>
+              <dd class="hero-metric-label">precizne permisije za upravu, finansije i magacionere</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Real OSSkladište Desktop Application UI Preview -->
+        <div class="app-preview" role="region" aria-label="Prikaz radnog ekrana aplikacije OSSkladište">
+          <div class="app-titlebar">
+            <div class="app-titlebar-left">
+              <div class="app-window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="app-title">OSSkladište — Skladište i fakture</div>
+            </div>
+            <div class="app-db-pill">
+              <span class="app-db-dot" aria-hidden="true"></span>
+              <span>Centralna baza · Aktivna</span>
+            </div>
+          </div>
+
+          <div class="app-shell">
+            <aside class="app-sidebar" aria-label="Moduli u aplikaciji OSSkladište">
+              <div class="app-location-box">
+                <div class="app-location-label">Lokacija</div>
+                <div class="app-location-value">
+                  <span>Glavno skladište</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </div>
+              </div>
+
+              <ul class="app-nav">
+                <li class="app-nav-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  </svg>
+                  <span>Početna</span>
+                </li>
+                <li class="app-nav-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                  </svg>
+                  <span>Šifarnik artikala</span>
+                </li>
+                <li class="app-nav-item app-nav-item--active">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                  <span>Lista artikala</span>
+                </li>
+                <li class="app-nav-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span>Dokumenti</span>
+                </li>
+                <li class="app-nav-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                  </svg>
+                  <span>Trebovanja</span>
+                </li>
+                <li class="app-nav-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Podešavanja</span>
+                </li>
+              </ul>
+            </aside>
+
+            <div class="app-main">
+              <div class="app-workspace-head">
+                <div class="app-view-title">Lista artikala – magacin</div>
+                <div class="app-toolbar">
+                  <button
+                    type="button"
+                    class="app-filter-btn"
+                    id="preview-reorder-filter"
+                    aria-pressed="false"
+                  >
+                    <span class="app-filter-check" aria-hidden="true"></span>
+                    <span>Samo artikli za poručivanje</span>
+                  </button>
+                  <span class="app-action-chip app-action-chip--secondary">Iz nabavke</span>
+                  <span class="app-action-chip app-action-chip--primary">+ Dodaj na stanje</span>
+                </div>
+              </div>
+
+              <div class="app-table-head" aria-hidden="true">
+                <span>Šifra</span>
+                <span>Naziv artikla</span>
+                <span>JM</span>
+                <span>Na stanju</span>
+                <span>Min. količina</span>
+                <span>Status</span>
+              </div>
+
+              <div class="app-table-body" id="preview-inventory-list">
+                <div class="app-table-row" data-status="ok">
+                  <span class="app-code tabular-nums">100412</span>
+                  <span class="app-item-name">Automatski osigurač 16A</span>
+                  <span class="app-jm">kom</span>
+                  <span class="app-num tabular-nums">185</span>
+                  <span class="app-num app-num--muted tabular-nums">40</span>
+                  <div class="app-status-wrap">
+                    <span class="app-status app-status--ok">Na stanju</span>
+                  </div>
+                  <div class="app-mobile-meta tabular-nums">
+                    <span>Šifra: 100412</span>
+                    <span>Stanje: <strong>185 kom</strong></span>
+                    <span>Min: 40</span>
+                  </div>
+                </div>
+
+                <div class="app-table-row app-table-row--warn" data-status="reorder">
+                  <span class="app-code tabular-nums">100518</span>
+                  <span class="app-item-name">Streč folija 500 mm, 23 mik.</span>
+                  <span class="app-jm">rol</span>
+                  <span class="app-num app-num--warn tabular-nums">14</span>
+                  <span class="app-num app-num--muted tabular-nums">20</span>
+                  <div class="app-status-wrap">
+                    <span class="app-status app-status--warn">Potrebno poručiti</span>
+                  </div>
+                  <div class="app-mobile-meta tabular-nums">
+                    <span>Šifra: 100518</span>
+                    <span>Stanje: <strong class="is-warn">14 rol</strong></span>
+                    <span>Min: 20</span>
+                  </div>
+                </div>
+
+                <div class="app-table-row app-table-row--danger" data-status="out">
+                  <span class="app-code tabular-nums">100604</span>
+                  <span class="app-item-name">Zaštitne rukavice nitril L</span>
+                  <span class="app-jm">par</span>
+                  <span class="app-num app-num--danger tabular-nums">0</span>
+                  <span class="app-num app-num--muted tabular-nums">50</span>
+                  <div class="app-status-wrap">
+                    <span class="app-status app-status--danger">Nema na stanju</span>
+                  </div>
+                  <div class="app-mobile-meta tabular-nums">
+                    <span>Šifra: 100604</span>
+                    <span>Stanje: <strong class="is-danger">0 par</strong></span>
+                    <span>Min: 50</span>
+                  </div>
+                </div>
+
+                <div class="app-table-row" data-status="ok">
+                  <span class="app-code tabular-nums">100729</span>
+                  <span class="app-item-name">Kabl PP-Y 3×2,5 mm²</span>
+                  <span class="app-jm">m</span>
+                  <span class="app-num tabular-nums">640</span>
+                  <span class="app-num app-num--muted tabular-nums">200</span>
+                  <div class="app-status-wrap">
+                    <span class="app-status app-status--ok">Na stanju</span>
+                  </div>
+                  <div class="app-mobile-meta tabular-nums">
+                    <span>Šifra: 100729</span>
+                    <span>Stanje: <strong>640 m</strong></span>
+                    <span>Min: 200</span>
+                  </div>
+                </div>
+
+                <div class="app-table-row app-table-row--warn" data-status="reorder">
+                  <span class="app-code tabular-nums">100845</span>
+                  <span class="app-item-name">Termo etikete 100×150 mm</span>
+                  <span class="app-jm">pak</span>
+                  <span class="app-num app-num--warn tabular-nums">8</span>
+                  <span class="app-num app-num--muted tabular-nums">15</span>
+                  <div class="app-status-wrap">
+                    <span class="app-status app-status--warn">Potrebno poručiti</span>
+                  </div>
+                  <div class="app-mobile-meta tabular-nums">
+                    <span>Šifra: 100845</span>
+                    <span>Stanje: <strong class="is-warn">8 pak</strong></span>
+                    <span>Min: 15</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-summary-bar tabular-nums" aria-live="polite">
+                <div class="app-summary-stats">
+                  <span class="app-summary-stat">Prikazano: <strong id="preview-shown-count">148 artikala</strong></span>
+                  <span class="app-summary-stat app-summary-stat--danger">Nema na stanju: <strong>3</strong></span>
+                  <span class="app-summary-stat app-summary-stat--warn">Potrebno poručiti: <strong>12</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Problem vs. Rešenje (#prednosti) -->
+    <section class="section section--alt" id="prednosti">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Zašto firme prelaze na OSSystem</div>
+          <h2 class="section-title">Kraj improvizaciji u magacinu i nabavci</h2>
+          <p class="section-lead">
+            Ručne tabele, razbacani mejlovi i neusaglašeni podaci između lokacija usporavaju svaku porudžbinu i prave direktne gubitke. Pogledajte šta se menja kada sve pređe u OSSkladište.
+          </p>
+        </div>
+
+        <div class="comparison-head" aria-hidden="true">
+          <div class="comparison-col-label comparison-col-label--problem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            <span>Bez sistema (Excel i papir)</span>
+          </div>
+          <div class="comparison-col-label comparison-col-label--solution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Sa sistemom OSSystem</span>
+          </div>
+        </div>
+
+        <div class="comparison-list">
+          <div class="comparison-pair">
+            <article class="comparison-card comparison-card--problem">
+              <div class="comparison-icon comparison-icon--problem" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--problem">Bez sistema (Excel i papir)</div>
+                <h3 class="comparison-title">Kasno otkrivanje manjka i prazne zalihe</h3>
+                <p class="comparison-desc">Tek kada roba nestane saznaje se da artikal nije poručen na vreme, pa se porudžbine kupaca odlažu ili gube.</p>
+              </div>
+            </article>
+            <article class="comparison-card comparison-card--solution">
+              <div class="comparison-icon comparison-icon--solution" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--solution">Sa sistemom OSSystem</div>
+                <h3 class="comparison-title">Automatski statusi i trebovanje u 1 klik</h3>
+                <p class="comparison-desc">Svaki artikal ima zadatu minimalnu količinu — sistem sam označava statuse „Potrebno poručiti“ i „Nema na stanju“ i jednim klikom ih ubacuje u trebovanje.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="comparison-pair">
+            <article class="comparison-card comparison-card--problem">
+              <div class="comparison-icon comparison-icon--problem" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--problem">Bez sistema (Excel i papir)</div>
+                <h3 class="comparison-title">Haotično poručivanje od dobavljača i nesređene fakture</h3>
+                <p class="comparison-desc">Narudžbine se pišu ručno u mejlovima, ne zna se šta je u nacrtu a šta poslato, a ulazne fakture se teško povezuju sa prijemom.</p>
+              </div>
+            </article>
+            <article class="comparison-card comparison-card--solution">
+              <div class="comparison-icon comparison-icon--solution" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--solution">Sa sistemom OSSystem</div>
+                <h3 class="comparison-title">Trebovanja na email i povezan unos faktura</h3>
+                <p class="comparison-desc">Trebovanja se kreiraju u aplikaciji, šalju direktno na email dobavljača i povezuju sa unosom ulazne fakture i prijemom robe.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="comparison-pair">
+            <article class="comparison-card comparison-card--problem">
+              <div class="comparison-icon comparison-icon--problem" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--problem">Bez sistema (Excel i papir)</div>
+                <h3 class="comparison-title">Greške i neprijavljene razlike pri prijemu robe</h3>
+                <p class="comparison-desc">Roba od dobavljača se prima na poverenje i bez jasne evidencije manjka, viška ili oštećenih stavki.</p>
+              </div>
+            </article>
+            <article class="comparison-card comparison-card--solution">
+              <div class="comparison-icon comparison-icon--solution" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--solution">Sa sistemom OSSystem</div>
+                <h3 class="comparison-title">Prijem skenerom uz kontrolu svake razlike</h3>
+                <p class="comparison-desc">Prijem iz nabavke uz skener upoređuje očekivane i primljene količine, beleži odbijenu robu sa razlogom i traži internu napomenu za svaku razliku.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="comparison-pair">
+            <article class="comparison-card comparison-card--problem">
+              <div class="comparison-icon comparison-icon--problem" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--problem">Bez sistema (Excel i papir)</div>
+                <h3 class="comparison-title">Izgubljen trag robe između magacina i lokacija</h3>
+                <p class="comparison-desc">Kada roba krene iz glavnog skladišta ka drugoj lokaciji, niko ne zna da li je stigla, koliko je poslato i ko je preuzeo.</p>
+              </div>
+            </article>
+            <article class="comparison-card comparison-card--solution">
+              <div class="comparison-icon comparison-icon--solution" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--solution">Sa sistemom OSSystem</div>
+                <h3 class="comparison-title">Praćenje u tranzitu i Word dokumenti</h3>
+                <p class="comparison-desc">Prenosi između lokacija odmah skidaju stanje pošiljaoca i prate robu u tranzitu dok primalac ne potvrdi prijem ili ne evidentira povratnicu, uz izvoz Word dokumenta.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="comparison-pair">
+            <article class="comparison-card comparison-card--problem">
+              <div class="comparison-icon comparison-icon--problem" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--problem">Bez sistema (Excel i papir)</div>
+                <h3 class="comparison-title">Zastarele Excel tabele bez kontrole ko je šta menjao</h3>
+                <p class="comparison-desc">Svi imaju pristup istim tabelama, podaci se slučajno brišu ili prepisuju, a niko ne vidi tačnu istoriju izmena.</p>
+              </div>
+            </article>
+            <article class="comparison-card comparison-card--solution">
+              <div class="comparison-icon comparison-icon--solution" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="comparison-mobile-tag comparison-mobile-tag--solution">Sa sistemom OSSystem</div>
+                <h3 class="comparison-title">Centralna baza i granularne permisije</h3>
+                <p class="comparison-desc">Centralna baza sa granularnim permisijama: svaki korisnik vidi samo dozvoljene opcije, a svaka korekcija stanja ostavlja trag sa napomenom.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Ključne funkcije (#funkcije) -->
+    <section class="section" id="funkcije">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Ključne funkcije</div>
+          <h2 class="section-title">Šest celina koje pokrivaju ceo tok robe i nabavke</h2>
+          <p class="section-lead">
+            Aplikacija OSSkladište objedinjuje šifarnik, zalihe po lokacijama, trebovanja, prijem robe, magacinske dokumente i kontrolu korisnika u jednom preglednom okruženju.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Šifarnik artikala i magacinsko stanje</h3>
+            <p class="feature-desc">
+              Centralni šifarnik sa automatskom 6-cifrenom šifrom pri unosu, jedinicom mere i minimalnom količinom za poručivanje.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Brza pretraga po šifri ili nazivu i trenutni pregled stanja po lokaciji</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Automatski statusi u boji: Na stanju, Potrebno poručiti i Nema na stanju</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Brza izmena stanja (+ Dodaj / − Oduzmi) sa prikazom novog stanja i beleškom</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="M9 12h6"/>
+                <path d="M9 16h4"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Trebovanja dobavljačima i ulazne fakture</h3>
+            <p class="feature-desc">
+              Uredno vođenje narudžbina od nacrta do poslatog trebovanja, uz evidenciju ulaznih faktura i imenik dobavljača.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Jednim klikom (+ Artikli za poručivanje) povucite sve artikle ispod minimuma</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Slanje trebovanja direktno na email dobavljača sa odvojenom internom napomenom</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Praćenje statusa (Nacrt, Poslato, Faktura, Prijem) i direktan unos fakture</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <path d="M7 12h10"/>
+                <path d="M9 8v8"/>
+                <path d="M15 8v8"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Prijem iz nabavke uz skener i kontrolu razlika</h3>
+            <p class="feature-desc">
+              Precizan prijem robe po poslatom trebovanju pomoću bar-kod skenera ili unosa šifre, bez propuštenih grešaka.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Opcija „Sve stiglo kako je navedeno“ za brze i kompletne isporuke</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Jasan pregled očekivanih, primljenih i odbijenih količina sa razlogom odbijanja</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Obavezna napomena kod manjka, viška ili nenaručenih artikala</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5"/>
+                <path d="M21 3l-7 7"/>
+                <path d="M8 21H3v-5"/>
+                <path d="M3 21l7-7"/>
+                <path d="M14 2H6a2 2 0 0 0-2 2v7"/>
+                <path d="M10 22h8a2 2 0 0 0 2-2v-7"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Prenosi između lokacija i Word dokumenti</h3>
+            <p class="feature-desc">
+              Svi magacinski dokumenti — prenosi, prijemnice i povratnice — na jednom mestu sa filterima ulaza i izlaza.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Slanje robe na drugu lokaciju odmah skida stanje i označava pošiljku u tranzitu</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Primalac potvrđuje prijem ili odbija robu uz automatsko vraćanje pošiljaocu</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Izvoz i štampa magacinskih dokumenata kao Word dokument jednim klikom</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+                <path d="M9 10h.01"/>
+                <path d="M15 10h.01"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Rad sa više lokacija i magacina</h3>
+            <p class="feature-desc">
+              Jednostavno upravljanje glavnim skladištem i svim izdvojenim lokacijama iz jedne centralne baze podataka.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Brza promena aktivne lokacije direktno iz levog menija za ovlašćene korisnike</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Odvojen uvid u zalihe, dokumente i kretanja za svaku pojedinačnu lokaciju</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Kontrolisano dodavanje novih lokacija uz podršku i licenciranje OSSystem tima</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Korisnici i granularne permisije</h3>
+            <p class="feature-desc">
+              Svaki član tima ima sopstveni nalog, matičnu lokaciju i tačno definisana ovlašćenja u sistemu.
+            </p>
+            <ul class="feature-points">
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Gotove uloge (Administrator, Finansije, Magacioner) i kreiranje prilagođenih uloga</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Podešavanje prava do pojedinačne akcije — unos, izmena stanja, prenos ili dokumenti</span>
+              </li>
+              <li class="feature-point">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Korisnici vide samo menije i dugmad za koje imaju dodeljenu dozvolu</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Kako funkcioniše — 3 koraka (#kako-radi) -->
+    <section class="section section--alt" id="kako-radi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Kako funkcioniše</div>
+          <h2 class="section-title">Od prvog podešavanja do potpunog reda u 3 koraka</h2>
+          <p class="section-lead">
+            Sistem je osmišljen tako da ga magacioneri, nabavka i finansije savladaju za jedan dan — bez komplikovanih procedura.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">01</span>
+              <span class="step-phase">Korak 1</span>
+            </div>
+            <h3 class="step-title">Postavljanje lokacija, dobavljača i šifarnika</h3>
+            <p class="step-desc">
+              Otvaramo vaše lokacije i magacine, dodeljujemo uloge korisnicima, unosimo dobavljače i formiramo šifarnik artikala sa minimalnim količinama.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">02</span>
+              <span class="step-phase">Korak 2</span>
+            </div>
+            <h3 class="step-title">Dnevni prijem, trebovanja i prenosi robe</h3>
+            <p class="step-desc">
+              Kada artikal padne ispod minimuma, jednim klikom kreirate trebovanje i šaljete ga na email dobavljača. Robu primate skenerom iz nabavke i po potrebi šaljete na druge lokacije.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-header">
+              <span class="step-number tabular-nums">03</span>
+              <span class="step-phase">Korak 3</span>
+            </div>
+            <h3 class="step-title">Kontrola stanja, faktura i dokumenata</h3>
+            <p class="step-desc">
+              Na jednom mestu pratite tačno stanje po lokacijama, robu u tranzitu, unete ulazne fakture i gotove Word dokumente — dostupne svakome prema njegovim permisijama.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Forma za zakazivanje demo prezentacije (#demo) -->
+    <section class="section" id="demo">
+      <div class="container demo-grid">
+        <div class="demo-info">
+          <div class="section-header">
+            <div class="section-eyebrow">Besplatna demo prezentacija</div>
+            <h2 class="section-title">Pogledajte OSSkladište uživo na primeru vašeg poslovanja</h2>
+            <p class="section-lead">
+              Zakažite kratku prezentaciju od 25 minuta sa našim timom. Pokazaćemo vam kompletan tok — od šifarnika i trebovanja do prijema skenerom, prenosa i faktura.
+            </p>
+          </div>
+
+          <ul class="demo-benefits">
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Prikaz rada aplikacije OSSkladište kroz vaš broj lokacija i tip artikala</span>
+            </li>
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Demonstraciju trebovanja na email, prijema sa kontrolom razlika i prenosa u tranzitu</span>
+            </li>
+            <li class="demo-benefit">
+              <span class="demo-benefit-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Jasnu preporuku uloga, permisija i procenu brzog uvođenja u vašu firmu</span>
+            </li>
+          </ul>
+
+          <div class="demo-note-box">
+            Odgovaramo istog radnog dana i predlažemo termin koji vama odgovara. Možete nam pisati i direktno na <a class="inline-email-link" href="mailto:ossystembeograd@gmail.com">ossystembeograd@gmail.com</a>.
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form class="demo-form" id="demo-form" name="osskladiste-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="osskladiste-demo">
+            <input type="hidden" name="subject" value="Novi zahtev za OSskladište demo (%{submissionId})">
+            <p class="sr-only" aria-hidden="true">
+              <label>Ne popunjavajte ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <div class="form-summary-error" id="form-summary-error" role="alert" hidden>
+              Proverite označena polja i pokušajte ponovo.
+            </div>
+
+            <div class="form-field" data-field="fullName">
+              <label class="form-label" for="fullName">
+                <span>Ime i prezime<span class="form-required" aria-hidden="true">*</span></span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="fullName"
+                name="fullName"
+                autocomplete="name"
+                placeholder="npr. Marko Jovanović"
+                required
+                aria-required="true"
+                aria-describedby="fullName-error"
+              >
+              <span class="form-error" id="fullName-error" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field" data-field="company">
+                <label class="form-label" for="company">
+                  <span>Naziv firme<span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="company"
+                  name="company"
+                  autocomplete="organization"
+                  placeholder="npr. Elektrodistribucija d.o.o."
+                  required
+                  aria-required="true"
+                  aria-describedby="company-error"
+                >
+                <span class="form-error" id="company-error" role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field="email">
+                <label class="form-label" for="email">
+                  <span>Poslovni email<span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="npr. marko@firma.rs"
+                  required
+                  aria-required="true"
+                  aria-describedby="email-error"
+                >
+                <span class="form-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field" data-field="phone">
+              <label class="form-label" for="phone">
+                <span>Telefon<span class="form-required" aria-hidden="true">*</span></span>
+              </label>
+              <input
+                class="form-input"
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                placeholder="npr. +381 64 123 4567"
+                required
+                aria-required="true"
+                aria-describedby="phone-error"
+              >
+              <span class="form-error" id="phone-error" role="alert"></span>
+            </div>
+
+            <div class="form-field" data-field="note">
+              <label class="form-label" for="note">
+                <span>Kratka napomena o magacinu (opciono)</span>
+              </label>
+              <textarea
+                class="form-textarea"
+                id="note"
+                name="note"
+                rows="4"
+                placeholder="npr. Glavno skladište + 2 izdvojene lokacije, oko 2.500 artikala, trenutno radimo u Excelu i želimo uredna trebovanja i prenose."
+                aria-describedby="note-error"
+              ></textarea>
+              <span class="form-error" id="note-error" role="alert"></span>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--full" type="submit">
+              Zakaži besplatnu demo prezentaciju
+            </button>
+          </form>
+
+          <div
+            class="form-confirmation"
+            id="form-confirmation"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            hidden
+          >
+            <div class="confirmation-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="confirmation-title">Zahtev za demo prezentaciju je uspešno poslat</h3>
+              <p class="confirmation-text">
+                Hvala vam! Primili smo vaše podatke i kontaktiraćemo vas istog radnog dana radi dogovora oko termina prezentacije aplikacije OSSkladište.
+              </p>
+            </div>
+
+            <div>
+              <div class="confirmation-summary-title">Pregled poslatih podataka</div>
+              <dl class="confirmation-summary">
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Ime i prezime:</dt>
+                  <dd class="confirmation-val" id="confirm-fullName"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Firma:</dt>
+                  <dd class="confirmation-val" id="confirm-company"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Poslovni email:</dt>
+                  <dd class="confirmation-val" id="confirm-email"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Telefon:</dt>
+                  <dd class="confirmation-val" id="confirm-phone"></dd>
+                </div>
+                <div class="confirmation-row">
+                  <dt class="confirmation-key">Napomena:</dt>
+                  <dd class="confirmation-val" id="confirm-note"></dd>
+                </div>
+              </dl>
+            </div>
+
+            <button type="button" class="btn btn--secondary btn--full" id="reset-demo-form">
+              Pošalji novi zahtev
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="OSSystem — glavna stranica kompanije">
+            <img class="brand-logo-img" src="assets/ossystem-logo.png" alt="" width="34" height="34" aria-hidden="true">
+            <span class="brand-name">OS<span>System</span></span>
+          </a>
+          <p class="footer-desc">
+            OSskladište je prvi gotov proizvod IT kompanije OSSystem — softver za vođenje magacina, kontrolu zaliha po lokacijama, trebovanja dobavljačima, prijem robe i evidenciju ulaznih faktura.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigacija</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="index.html">OSSystem — početna</a></li>
+            <li><a class="footer-link" href="#prednosti">Prednosti</a></li>
+            <li><a class="footer-link" href="#funkcije">Funkcije</a></li>
+            <li><a class="footer-link" href="#kako-radi">Kako radi</a></li>
+            <li><a class="footer-link" href="#demo">Zakaži demo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Kontakt</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="mailto:ossystembeograd@gmail.com">ossystembeograd@gmail.com</a></li>
+            <li class="footer-meta-item">Beograd, Srbija</li>
+            <li class="footer-meta-item">Pon–Pet, 08:00–17:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 OSSystem. Sva prava zadržana.</p>
+        <p>OSskladište — Proizvod kompanije OSSystem</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
